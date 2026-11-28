@@ -1,0 +1,122 @@
+name: CI Pull Request
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build_for_pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      # Legacy ACR rollback:
+      # - name: 'Login via Azure CLI'
+      #   uses: azure/login@v1
+      #   with:
+      #       creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      # - name: 'Fetch latest version tag (skip latest)'
+      #   id: fetch_latest_tag
+      #   run: |
+      #       echo "Fetching latest version tag from ACR (skipping 'latest' and branch-suffixed versions)..."
+      #       az acr repository show-tags \
+      #         --name onlinestorecr \
+      #         --repository onlinestore.estore.ui \
+      #         --orderby time_desc \
+      #         --output tsv \
+      #       | grep -v '^latest$' \
+      #       | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+      #       | head -n 1 > VERSION
+      #   continue-on-error: false
+
+      - name: 'Fetch latest GHCR version tag (skip latest)'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/fetch-latest-version@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.estore.ui'
+
+      - name: 'Determine version based on commit message'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/determine-version-commit@main
+        with:
+          event-name: ${{ github.event_name }}
+          pr-title: ${{ github.event.pull_request.title }}
+
+      # - name: Determine version based on commit message
+      #   id: versioning
+      #   run: |
+      #     # Extract the latest version from a file or default to 0.0.0
+      #     if [ -f VERSION ] && [ -s VERSION ]; then
+      #       version=$(cat VERSION)
+      #     else
+      #       version="0.0.0"
+      #     fi
+
+      #     echo "Current version: $version"
+
+      #     # Use the pull request title if available, otherwise fallback to the latest commit message
+      #     if [ "${{ github.event_name }}" = "pull_request" ]; then
+      #       commit_message="${{ github.event.pull_request.title }}"
+      #     else
+      #       commit_message=$(git log -1 --pretty=%B)
+      #     fi
+      #     echo "Commit message: $commit_message"
+
+      #     # Split the version into major, minor, and patch
+      #     IFS='.' read -r major minor patch <<< "$version"
+
+      #     # Determine the version increment type
+      #     if echo "$commit_message" | grep -iqE 'major'; then
+      #       major=$((major + 1))
+      #       minor=0
+      #       patch=0
+      #     elif echo "$commit_message" | grep -iqE 'feature|feat|minor'; then
+      #       minor=$((minor + 1))
+      #       patch=0
+      #     elif echo "$commit_message" | grep -iqE 'fix|patch|refactor'; then
+      #       patch=$((patch + 1))
+      #     elif echo "$commit_message" | grep -iqE 'test|skip'; then
+      #       echo "No version increment detected. Keeping the current version."
+      #     else
+      #       error "No valid version increment found in the pull request name."
+      #     fi
+          
+      #     # Construct the new version
+      #     new_version="$major.$minor.$patch"
+      #     echo "New version: $new_version"
+
+      #     # Save the new version to a file
+      #     echo "$new_version" > VERSION
+
+      #     # Output the new version for use in later steps
+      #     echo "version=$new_version" >> $GITHUB_ENV
+
+      - name: Install dependencies
+        run: |
+            cd online-store-ui
+            npm ci
+        continue-on-error: false
+
+      - name: Build
+        run: |
+            cd online-store-ui
+            npm run build
+        continue-on-error: false
+
+      - name: Lint
+        run: |
+            cd online-store-ui
+            npm run lint
+        continue-on-error: false
+
+      - name: Test
+        run: |
+            cd online-store-ui
+            npm run test
+        continue-on-error: false

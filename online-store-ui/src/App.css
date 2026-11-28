@@ -1,0 +1,96 @@
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+/* .dark-mode {
+  background-color: #282c34;
+  color: white;
+  bottom: "0px";
+  position: "absolute";
+} */
+
+/* div {
+  background-color: #d5f4e6;
+} */
+
+.main-background {
+  background-color: #556888;
+}
+
+.navbar-background {
+  background-color: #7B89A1;
+}
+
+/* .manager-menu-background {
+  background-color: #70B5D1;
+} */
+
+/* .table-head2 {
+  background-color: #556888;
+  color: #bb2c2c;
+} */
+
+.custom-table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.custom-table td, .custom-table th {
+  border: 1px solid #556888;
+  padding: 8px;
+}
+
+/* .custom-table tr:nth-child(even){background-color: #DDE1E7;} */
+
+.custom-table tr:hover {background-color: #C9CDD3;}
+
+.custom-table tr{
+  background-color: #DDE1E7;
+}
+
+.custom-table th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #8896AC;
+  color: white;
+}

@@ -1,0 +1,161 @@
+name: Manual Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      # Legacy ACR rollback:
+      # - name: 'Login via Azure CLI'
+      #   uses: azure/login@v1
+      #   with:
+      #       creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      # - name: 'Fetch latest version tag (skip latest)'
+      #   id: fetch_latest_tag
+      #   run: |
+      #       echo "Fetching latest version tag from ACR (skipping 'latest' and branch-suffixed versions)..."
+      #       az acr repository show-tags \
+      #         --name onlinestorecr \
+      #         --repository onlinestore.estore.ui \
+      #         --orderby time_desc \
+      #         --output tsv \
+      #       | grep -v '^latest$' \
+      #       | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+      #       | head -n 1 > VERSION
+      #   continue-on-error: false
+
+      # - name: Determine version with branch suffix
+      #   id: versioning
+      #   run: |
+      #     # Extract the latest version from a file or default to 0.0.0
+      #     if [ -f VERSION ] && [ -s VERSION ]; then
+      #       version=$(cat VERSION)
+      #     else
+      #       version="0.0.0"
+      #     fi
+
+      #     echo "Current version from main branch: $version"
+
+      #     # Split the version into major, minor, and patch
+      #     IFS='.' read -r major minor patch <<< "$version"
+          
+      #     # Use the version as-is (don't increment)
+      #     base_version="$major.$minor.$patch"
+      #     echo "Base version: $base_version"
+
+      #     # Get branch name and sanitize it (replace / with -)
+      #     branch_name="${{ github.ref_name }}"
+      #     sanitized_branch=$(echo "$branch_name" | sed 's/\//-/g')
+      #     echo "Branch name: $branch_name"
+      #     echo "Sanitized branch name: $sanitized_branch"
+
+      #     # Find the next available counter for this specific branch
+      #     echo "Checking existing tags for branch: $sanitized_branch"
+      #     existing_tags=$(az acr repository show-tags \
+      #       --name onlinestorecr \
+      #       --repository onlinestore.estore.ui \
+      #       --output tsv \
+      #     | grep "^$base_version-$sanitized_branch-" || true)
+          
+      #     if [ -z "$existing_tags" ]; then
+      #       counter=1
+      #       echo "No existing tags found for this branch, starting with counter 1"
+      #     else
+      #       echo "Existing tags found:"
+      #       echo "$existing_tags"
+      #       # Extract the highest counter number
+      #       max_counter=$(echo "$existing_tags" | grep -oE "\-[0-9]+$" | sed 's/-//' | sort -n | tail -n 1)
+      #       counter=$((max_counter + 1))
+      #       echo "Highest existing counter: $max_counter, using counter: $counter"
+      #     fi
+          
+      #     # Construct the new version with branch and counter
+      #     new_version="$base_version-$sanitized_branch-$counter"
+      #     echo "New version: $new_version"
+
+      #     # Save the new version to a file
+      #     echo "$new_version" > VERSION
+
+      #     # Output the new version for use in later steps
+      #     echo "version=$new_version" >> $GITHUB_ENV
+      #   continue-on-error: false
+      
+      - name: 'Fetch latest GHCR version tag (skip latest)'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/fetch-latest-version@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.estore.ui'
+
+      - name: 'Determine version with branch suffix'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/determine-version-branch-suffix@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.estore.ui'
+          branch-name: ${{ github.ref_name }}
+
+      - name: Install dependencies
+        run: |
+            cd online-store-ui
+            npm ci
+        continue-on-error: false
+
+      - name: 'Build and publish estore-ui app'
+        run: |
+            cd online-store-ui
+            npm run build
+        continue-on-error: false
+
+      - name: Lint
+        run: |
+            cd online-store-ui
+            npm run lint
+        continue-on-error: false
+
+      - name: Test
+        run: |
+            cd online-store-ui
+            npm run test
+        continue-on-error: false
+
+      # Legacy ACR rollback:
+      # - name: 'Build and push docker image'
+      #   uses: azure/docker-login@v1
+      #   with:
+      #       login-server: ${{ secrets.REGISTRY_LOGIN_SERVER }}
+      #       username: ${{ secrets.REGISTRY_USERNAME }}
+      #       password: ${{ secrets.REGISTRY_PASSWORD }}
+      # - run: |
+      #       cd online-store-ui
+      #       docker build . \
+      #         -t ${{ secrets.REGISTRY_LOGIN_SERVER }}/onlinestore.estore.ui:${{ env.version }} \
+      #         -f Dockerfile
+      #       docker push ${{ secrets.REGISTRY_LOGIN_SERVER }}/onlinestore.estore.ui:${{ env.version }}
+      #   continue-on-error: false
+
+      - name: 'Login to GHCR'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: 'Build and push GHCR image'
+        run: |
+            cd online-store-ui
+            docker build . \
+              -t ghcr.io/store-engine/onlinestore.estore.ui:${{ env.version }} \
+              -f Dockerfile
+            docker push ghcr.io/store-engine/onlinestore.estore.ui:${{ env.version }}
+        continue-on-error: false
