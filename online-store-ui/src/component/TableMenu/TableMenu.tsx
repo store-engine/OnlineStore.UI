@@ -105,9 +105,6 @@ const TableMenu: React.FC<TableMenuProps> = (props) => {
           <Trash
             color="#DDE1E7"
             size={30}
-            // onClick={() => {
-            //   console.log("DeleteER");
-            // }}
           />
         </Button>
       ) : (

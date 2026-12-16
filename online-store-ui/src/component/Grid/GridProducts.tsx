@@ -24,46 +24,6 @@ interface GridContentProps {
 }
 
 const GridProducts: React.FC<GridContentProps> = (props) => {
-  // const [selected, setSelected] = React.useState<string[]>([]);
-
-  // const onClick = (e: any) => {
-  //   console.log(e);
-
-  //   if (selected.includes(e)) {
-  //     setSelected(selected.filter((id) => id !== e));
-  //   } else {
-  //     setSelected(selected.concat(e));
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   if (props.selectItems) {
-  //     props.selectItems(selected);
-  //   }
-  // }, [selected]);
-
-  //   const mainContent = () => {
-  //     return (
-  //       <Row xs={1} md={2} className="g-4">
-  //         {Array.from({ length: 4 }).map((_, idx) => (
-  //           <Col key={idx}>
-  //             <Card>
-  //               <Card.Img variant="top" src="holder.js/100px160" />
-  //               <Card.Body>
-  //                 <Card.Title>Card title</Card.Title>
-  //                 <Card.Text>
-  //                   This is a longer card with supporting text below as a natural
-  //                   lead-in to additional content. This content is a little bit
-  //                   longer.
-  //                 </Card.Text>
-  //               </Card.Body>
-  //             </Card>
-  //           </Col>
-  //         ))}
-  //       </Row>
-  //     );
-  //   };
-
   const getSizeValue = () => {
     switch (props.contentSize) {
       case ViewSize.SMALL:
@@ -104,20 +64,7 @@ const GridProducts: React.FC<GridContentProps> = (props) => {
 
     return "";
   };
-
-  // const getIconSize = () => {
-  //   switch (props.contentSize) {
-  //     case ViewSize.SMALL:
-  //       return 30;
-  //     case ViewSize.MEDIUM:
-  //       return 40;
-  //     case ViewSize.LARGE:
-  //       return 50;
-  //     default:
-  //       return 40;
-  //   }
-  // };
-
+  
   const renderCell = (item: GridProductItem, field: Field) => {
     switch (field.type) {
       case FieldType.TEXT:
@@ -183,24 +130,7 @@ const GridProducts: React.FC<GridContentProps> = (props) => {
       <></>
     );
   };
-
-  // const renderCheckbox = (item: any) => {
-  //   const field = props.fields.find((f) => f.type === FieldType.CHECKBOX);
-  //   return field !== null ? (
-  //     selected.includes(item.id) ? (
-  //       <footer className="text-muted" key={item.id} onClick={() => onClick(item.id)}>
-  //         <CheckCircle color="#7B89A1" size={25} />
-  //       </footer>
-  //     ) : (
-  //       <footer className="text-muted" key={item.id} onClick={() => onClick(item.id)}>
-  //         <Circle color="#7B89A1" size={25} />
-  //       </footer>
-  //     )
-  //   ) : (
-  //     <></>
-  //   );
-  // };
-
+  
   const onAddToCart = (item: GridProductItem) => {
     if (props.addToCart) {
       props.addToCart(item);
@@ -245,19 +175,8 @@ const GridProducts: React.FC<GridContentProps> = (props) => {
                       {renderCell(item, field)}
                     </Card.Text>
                   ))}
-                {/* <Card.Text>
-                  This is a longer card with supporting text below as a natural
-                  lead-in to additional content. This content is a little bit
-                  longer.
-                </Card.Text> */}
-                {/* <footer className="blockquote-footer">
-                  Someone famous in{" "}
-                  <cite title="Source Title">Source Title</cite>
-                </footer> */}
-                {/* {renderBasket(item)} */}
               </Card.Body>
               <Card.Footer>
-                {/* <small className="text-muted">Last updated 3 mins ago</small> */}
                 <Row>
                   <Col md={{ span: 8, offset: 0 }}>
                     <>

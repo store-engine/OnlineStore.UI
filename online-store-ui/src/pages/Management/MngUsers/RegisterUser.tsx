@@ -45,7 +45,6 @@ const RegisterUser: React.FC = () => {
 
         const form = event.currentTarget as HTMLFormElement;
         if (form.checkValidity() === false) {
-            // console.log("Form is invalid");
 
             event.stopPropagation();
             setValidated(false);
@@ -66,7 +65,6 @@ const RegisterUser: React.FC = () => {
                         type: ToastType.SUCCESS,
                     });
                 }
-                // navigate("/mng/users");
                 navigate("/");
             }
         }

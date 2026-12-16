@@ -54,16 +54,10 @@ export const btnCreate = {
   transition: "transform 0.3s ease",
 };
 
-// export const tableHead = {
-//     backgroundColor: "#FFB59F",
-//   };
-
 export const btnMenu = {
   backgroundColor: "#556888",
   color: "black",
   borderRadius: "20px",
-  // padding: "12px 24px",
-  // margin: "10px",
   transition: "transform 0.3s ease",
   borderColor: "#8896AC",
 };
@@ -99,21 +93,11 @@ export const cardImage = {
 
 export const cardImageIsMain = {
   backgroundColor: "#8896AC",
-  // color: "black",
-  // borderRadius: "50px",
-  // padding: "1px 2px",
-  // margin: "1px",
-  // transition: "transform 0.3s ease",
   borderColor: "#8896AC",
 };
 
 export const cardImageIsNotMain = {
   backgroundColor: "#8896AC",
-  // color: "black",
-  // borderRadius: "50px",
-  // padding: "1px 2px",
-  // margin: "1px",
-  // transition: "transform 0.3s ease",
   borderColor: "#8896AC",
 };
 
@@ -122,7 +106,6 @@ export const dropdownName = {
   color: "#C9CDD3",
   
   borderColor: "#8896AC",
-  // margin: "5px",
   };
 
 export const dropdownIcon = {
@@ -150,5 +133,4 @@ export const imageStyle = {
 
 export const cardStyle = {
   backgroundColor: "#C9CDD3",
-  // color: "#C9CDD3",
 };

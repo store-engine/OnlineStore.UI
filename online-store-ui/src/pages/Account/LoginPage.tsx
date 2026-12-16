@@ -16,7 +16,6 @@ export default function LoginPage() {
   const [email, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [validated, setValidated] = useState(false);
-  // const [loginBtnState, setLoginBtnState] = useState(true);
   const { showToast } = useToast();
   const navigate = useNavigate();
   const auth = useAuth();
@@ -32,11 +31,6 @@ export default function LoginPage() {
   };
 
   const validate = () => {
-    // if (email.length > 3 && password.length > 3) {
-    //   setLoginBtnState(false);
-    // } else {
-    //   setLoginBtnState(true);
-    // }
   };
 
   const [executeLogin, { loading }] = useLogin(email, password);
@@ -159,9 +153,7 @@ export default function LoginPage() {
         </Row>
         <Row>
           <Col md={{ span: 4, offset: 4 }}>
-            <Button type="submit" 
-            // disabled={loginBtnState}
-            >
+            <Button type="submit" >
               {loading ? loadingSpinner() : "Login"}
             </Button>
           </Col>

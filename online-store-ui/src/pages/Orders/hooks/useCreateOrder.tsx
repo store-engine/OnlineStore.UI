@@ -14,7 +14,6 @@ const useCreateOrder = (order: OrderRequest) => {
     },
 
     onError: () => {
-      // console.log(error); // the error if that is the case
     },
   });
 };

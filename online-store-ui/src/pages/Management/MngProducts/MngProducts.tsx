@@ -19,24 +19,10 @@ import SortComponent from "../../../component/Sorting/SortComponent";
 import { fields } from "./AllProductFields";
 import { showErrorToast } from "./ErrorToasters";
 import PageView from "../../../component/PageView/PageView";
-// import GridContent from "../../../component/Grid/GridMngProducts";
 import useDeleteProducts from "./hooks/useDeleteProducts";
 import useSetVisibilityProducts from "./hooks/useSetVisibilityProducts";
 import { ProductState } from "./hooks/types";
 import GridMngProducts from "../../../component/Grid/GridMngProducts";
-
-// type ProductState = {
-//   page: number;
-//   pageSize: number;
-//   selectedSort: {
-//     field: string;
-//     direction: SortDirection;
-//   };
-//   view: {
-//     viewSize: ViewSize;
-//     viewType: PageViewType;
-//   };
-// };
 
 const MngProducts: React.FC<React.PropsWithChildren<{ shopName: string }>> = ({
   shopName,
@@ -86,7 +72,6 @@ const MngProducts: React.FC<React.PropsWithChildren<{ shopName: string }>> = ({
   const { 
     data, 
     error, 
-    // loading, 
     refetch } = useAllProducts(
     (page - 1) * pageSize,
     pageSize,
@@ -208,7 +193,6 @@ const MngProducts: React.FC<React.PropsWithChildren<{ shopName: string }>> = ({
       {view.viewType === PageViewType.TABLE ? (
         <TableContent
           items={items}
-          // items={data.allProducts.items}
           columns={fields}
           selectItems={selectItems}
           contentSize={view.viewSize}

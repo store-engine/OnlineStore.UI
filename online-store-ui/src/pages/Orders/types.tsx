@@ -1,10 +1,3 @@
-// type ProductRequest = {
-//     id: number;
-//     // name: string;
-//     // price: number;
-//     quantity: number;
-// };
-
 import { Scalars } from "../../services/types";
 
 export type ProductRequest = {

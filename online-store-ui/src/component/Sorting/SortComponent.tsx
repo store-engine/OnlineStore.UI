@@ -90,7 +90,6 @@ const SortComponent: React.FC<SortComponentProps> = (props) => {
         </Dropdown.Menu>
       </Dropdown>
     );
-    // }
   };
 
   return (

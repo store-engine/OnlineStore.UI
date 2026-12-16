@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useToast } from "../../../component/Notification/ToastContext";
 import useCreateProduct from "./hooks/useCreateProduct";
-// import useAllCategories from "../MngCategories/hooks/useAllCategories";
 import { ToastType } from "../../../component/Notification/ToastType";
 import { CustomGraphError } from "../../../services/Error/CustomGraphError";
 import { Button, Col, Form, Modal } from "react-bootstrap";
@@ -161,7 +160,6 @@ const CreateProductModal: React.FC<CreateProductModalProps> = ({
               <Form.Control
                 type="text"
                 placeholder="Price"
-                // autoFocus
                 name="price"
                 onChange={(event) => {
                   setProductPrice(parseFloat(event.target.value));

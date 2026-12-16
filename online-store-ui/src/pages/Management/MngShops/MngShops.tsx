@@ -34,9 +34,7 @@ const MngShops: React.FC = () => {
   const [setVisibilityShops] = useSetVisibilityShops(selected, true);
   const [deleteShops] = useDeleteShops(selected);
 
-  useEffect(() => {
-    // console.log(show);
-    
+  useEffect(() => {    
     if (!show) {
       refetch();
     }
@@ -56,14 +54,6 @@ const MngShops: React.FC = () => {
 
   useEffect(() => {
     if (data) {
-      // if (data?.allShops === null) {
-      //   showToast({
-      //     message: "You do not have permission to view this page.",
-      //     header: "Permission Denied",
-      //     type: ToastType.ERROR,
-      //   });
-      // }
-
       setTotalCount(data?.allShops ? data.allShops.totalCount : 0);
     }
   }, [data]);
@@ -72,12 +62,10 @@ const MngShops: React.FC = () => {
     if (error) {
       console.log("Error fetching shops:", error);
       
-      // showErrorToast(error);
     }
   }, [error]);
 
   const columns = [
-    // { name: "", field: "", type: FieldType.EMPTY },
     { fieldName: { name: "" }, field: "", type: FieldType.CHECKBOX },
     { fieldName: { name: "Name" }, field: "name", type: FieldType.TEXT },
     {

@@ -71,7 +71,6 @@ const UpdateCategoryModal: React.FC<UpdateCategoryModalProps> = ({
 
   const handleClose = () => {
     setShow(false);
-    // Reset form
     setCategoryName("");
     setDescription("");
   };

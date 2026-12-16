@@ -1,7 +1,6 @@
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-// import NavDropdown from "react-bootstrap/NavDropdown";
 import { useAuth } from "../services/AuthContext";
 import { isTokenExpired } from "../services/authService";
 import { Cart3 } from "react-bootstrap-icons";
@@ -20,10 +19,7 @@ const MenuNavigation = () => {
       <Navbar
         sticky="top"
         expand="lg"
-        // className="bg-body-tertiary "
         className="navbar-background"
-        // bg="dark"
-        // data-bs-theme="dark"
       >
         <Container>
           <Navbar.Brand href="/">Demo Store</Navbar.Brand>
@@ -38,26 +34,11 @@ const MenuNavigation = () => {
               ) : (
                 <></>
               )}
-              {/* <Nav.Link href="/mng">Management</Nav.Link> */}
-              {/* <NavDropdown title="Management" id="basic-nav-dropdown">
-              <NavDropdown.Item href="/mng/products">Products</NavDropdown.Item>
-              <NavDropdown.Item href="/mng/categories">
-                Categories
-              </NavDropdown.Item>
-              <NavDropdown.Item href="/mng/discounts">
-                Discount
-              </NavDropdown.Item>
-              <NavDropdown.Divider />
-              <NavDropdown.Item href="/mng/users">Users</NavDropdown.Item>
-            </NavDropdown> */}
             </Nav>
           </Navbar.Collapse>
           <Nav>
             <>
               <Cart3 size={24} onClick={() => setShowCart(!showCart)} />
-              {/* <Badge bg="secondary" text="light">
-                  2
-                </Badge> */}
             </>
           </Nav>
           {isAuthenticated && !isTokenExpired() ? (
@@ -84,7 +65,6 @@ const MenuNavigation = () => {
       <CartModal
         show={showCart}
         setShow={setShowCart}
-        // cartItems={cartItems}
         onClose={() => setShowCart(false)}
       />
     </>

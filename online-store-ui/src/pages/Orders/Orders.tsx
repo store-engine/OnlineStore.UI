@@ -18,17 +18,6 @@ import { useToast } from "../../component/Notification/ToastContext";
 import { ToastType } from "../../component/Notification/ToastType";
 import { useNavigate } from "react-router-dom";
 
-// type OrderModel = {
-//   firstName: string;
-//   lastName: string;
-//   email: string;
-//   phoneNumber: string;
-//   address: string;
-//   comment: string;
-//   paymentMethod: string;
-//   deliveryMethod: string;
-// };
-
 const Orders: React.FC = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -72,17 +61,6 @@ const Orders: React.FC = () => {
     },
   });
 
-  // const [orderModel, setOrderModel] = useState<OrderModel>({
-  //   firstName: "",
-  //   lastName: "",
-  //   email: "",
-  //   phoneNumber: "",
-  //   address: "",
-  //   comment: "",
-  //   paymentMethod: "Cash",
-  //   deliveryMethod: "Delivery",
-  // });
-
   useEffect(() => {
     if (cartList.length === 0) {
       navigate("/products");
@@ -92,7 +70,6 @@ const Orders: React.FC = () => {
   }, [cartList, cartCount]);
 
   const changeCount = (id: string, count: number) => {
-    // console.log(id, count);
 
     if (count < 1) {
       return;
@@ -332,41 +309,13 @@ const Orders: React.FC = () => {
                 0
               )}
             </h4>
-            {/* <h4>Total: {shop.totalPrice}</h4> */}
             <br />
           </div>
         ))}
       </>
     );
   };
-
-  // const renderProducts = () => {
-  //   return (
-  //     <table className="custom-table">
-  //       <thead>
-  //         <tr>
-  //           {fields.map((column) => (
-  //             <th key={getKeyPrefix(column) + column.field}>
-  //               {column.fieldName.name}
-  //             </th>
-  //           ))}
-  //         </tr>
-  //       </thead>
-  //       <tbody>
-  //         {cartList.map((item: any) => (
-  //           <tr key={item.id}>
-  //             {fields.map((column) => (
-  //               <td key={getKeyPrefix(column) + column.field}>
-  //                 {renderCell(item, column, ViewSize.MEDIUM)}
-  //               </td>
-  //             ))}
-  //           </tr>
-  //         ))}
-  //       </tbody>
-  //     </table>
-  //   );
-  // };
-
+  
   const getTotalPrice = () => {
     return cartList.reduce(
       (acc, product) => acc + Number(product.count) * Number(product.price),
@@ -378,7 +327,6 @@ const Orders: React.FC = () => {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = event.target;
-    // console.log(name, value);
 
     setOrderModel((prevFormData) => ({
       ...prevFormData,
@@ -402,20 +350,12 @@ const Orders: React.FC = () => {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // console.log(orderModel);
     const response = await createOrder({
       variables: {
         orderModel: orderModel,
       },
     });
-
-    // if (response.data) {
-    //   console.log(response.data);
-    //   localStorage.removeItem("cartList");
-    //   setCartList([]);
-    //   setCartCount(0);
-    // }
-
+    
     if (response.data?.createOrder.result) {
       localStorage.removeItem("cartList");
       setCartList([]);
@@ -443,7 +383,6 @@ const Orders: React.FC = () => {
         <Col md={{ span: 6, offset: 0 }}>
           {groupedProduct && renderGroupedProducts()}
           <br />
-          {/* {renderProducts()} */}
           <Row>
             <Col md={{ span: 4, offset: 8 }}>
               <h3>Total: {getTotalPrice()}</h3>
@@ -503,14 +442,6 @@ const Orders: React.FC = () => {
                 onChange={handleCustomerChange}
               />
             </Form.Group>
-            {/* <Form.Group className="mb-3" controlId="exampleForm.ControlInput5">
-            <Form.Label>Delivery date</Form.Label>
-            <Form.Control type="date" />
-          </Form.Group>
-          <Form.Group className="mb-3" controlId="exampleForm.ControlInput6">
-            <Form.Label>Delivery time</Form.Label>
-            <Form.Control type="time" />
-          </Form.Group> */}
             <Form.Group className="mb-3" controlId="comment">
               <Form.Label>Comment</Form.Label>
               <Form.Control
@@ -546,19 +477,9 @@ const Orders: React.FC = () => {
                 <option value={DeliveryMethod.TAKEAWAY}>Takeaway</option>
               </Form.Control>
             </Form.Group>
-            {/* <Form.Group className="mb-3" controlId="exampleForm.ControlInput9">
-            <Form.Label>Delivery cost</Form.Label>
-            <Form.Control type="text" placeholder="Delivery cost" />
-          </Form.Group> */}
-            {/* <Form.Group className="mb-3" controlId="exampleForm.ControlInput10">
-            <Form.Label>Discount</Form.Label>
-            <Form.Control type="text" placeholder="Discount" />
-          </Form.Group> */}
             <Row>
               <Col md={{ span: 2, offset: 9 }}>
                 <Button
-                  // disabled={!validate()}
-                  // variant="primary"
                   type="submit"
                   style={btnCreate}
                 >

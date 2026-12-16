@@ -4,7 +4,6 @@ import useAllUsers from "./hooks/useAllUsers";
 import { ToastType } from "../../../component/Notification/ToastType";
 import { CustomGraphError } from "../../../services/Error/CustomGraphError";
 import { Field, FieldType, PageSizes } from "../../../hooks/types";
-// import { Button, Col, Container, Row } from "react-bootstrap";
 import PaginationContainer from "../../../component/Pagination/PaginationContainer";
 import TableContent from "../../../component/Table/TableContent";
 import { Col, Row } from "react-bootstrap";
@@ -115,7 +114,6 @@ const MngUsers: React.FC = () => {
   }
 
   const removeMngRoleHandler = async () => {
-    // console.log("Remove Manager Role");
     const response = await removeMngRoleFromUsers({ variables: { itemId: selectedItems[0] } });
 
     if (response.errors) {
@@ -134,24 +132,6 @@ const MngUsers: React.FC = () => {
 
   return (
     <>
-      {/* <h1>Manage Users</h1> */}
-      {/* <Container>
-        <Row>
-          <Col md={4}>
-            <Button variant="outline-light" href="users/register-user">
-              Register new Manager
-            </Button>
-          </Col>
-          <Col md={{ span: 4, offset: 4 }}></Col>
-        </Row>
-      </Container> */}
-
-      {/* <hr />
-      <br /> */}
-      {/* {loading && <p>Loading...</p>}
-      {!loading && data?.users && (
-        <TableContent items={data.users.items} columns={columns} />
-      )} */}
       {!hasAccess() ? (
         <h1>Permission Denied</h1>
       ) : (

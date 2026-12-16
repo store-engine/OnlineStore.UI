@@ -120,7 +120,6 @@ const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
     const file = event.target.files[0];
     const base64 = await convertBase64(file);
     setImage(base64 as string);
-    // console.log(base64);
   };
 
   return (

@@ -49,13 +49,6 @@ const CartModal: React.FC<CartModalProps> = ({ show, setShow }) => {
               <Badge bg="secondary" pill>
                 Count - {item.count}
               </Badge>
-              {/* <Trash
-                // color="#DDE1E7"
-                size={20}
-                onClick={() => {
-                  console.log("Delete");
-                }}
-              /> */}
             </ListGroup.Item>
           ))}
         </ListGroup>
@@ -75,16 +68,6 @@ const CartModal: React.FC<CartModalProps> = ({ show, setShow }) => {
         </Button>
       </Modal.Footer>
     </Modal>
-
-    // <div className="cart-modal">
-    //     <h2>Cart</h2>
-    //     <ul>
-    //         {cartItems.map((item, index) => (
-    //             <li key={index}>{item}</li>
-    //         ))}
-    //     </ul>
-    //     <button onClick={onClose}>Close</button>
-    // </div>
   );
 };
 

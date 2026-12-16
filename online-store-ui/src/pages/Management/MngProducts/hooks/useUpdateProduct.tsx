@@ -11,9 +11,6 @@ const useUpdateProduct = (
 ) => {
   return useMutation(useUpdateProductMutation, {
     variables: { id, name, description, price, subCategoryId, isPublic },
-    // onCompleted: (data) => {
-    //   console.log(data) // the response
-    // },
     onError: () => {
       // console.log(error); // the error if that is the case
     },

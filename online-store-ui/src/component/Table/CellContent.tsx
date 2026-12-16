@@ -64,10 +64,6 @@ const getIconSize = (contentSize: ViewSize) => {
   }
 };
 
-// const getLink = (link: string, dynamicValue: string, value: string) => {
-//   return link.replace(`:${dynamicValue}`, value);
-// };
-
 const getLink = (link: string, dynamicValues: string[], value: TableItem) => {
   let newLink = link;
   dynamicValues?.forEach((dynamicValue) => {
@@ -152,9 +148,7 @@ export const renderCell = (item: TableItem, column: Field, contentSize: ViewSize
           href={getLink(
             column.fieldName.link,
             column.fieldName.dynamicValues,
-            // column.fieldName.dynamicValue,
             item
-            // item.id
           )}
         >
           {getValue(item, column.field)}

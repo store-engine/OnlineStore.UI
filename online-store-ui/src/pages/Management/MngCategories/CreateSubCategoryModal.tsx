@@ -7,7 +7,6 @@ import { btnCancel, btnCreate, modalBodyStyle, modalFooterStyle, modalHeadStyle 
 import useAddSubCategory from "./hooks/useAddSubCategory";
 
 interface CreateSubCategoryModalProps {
-  // show: boolean;
   showState: {show: boolean, id: string, name: string}
   setShow: (showState: {show: boolean, id: string, name: string}) => void;
 }
@@ -19,11 +18,8 @@ const CreateSubCategoryModal: React.FC<CreateSubCategoryModalProps> = ({
 }) => {
   const { showToast } = useToast();
   const [subCategoryName, setSubCategoryName] = useState("");
-  // const [description, setDescription] = useState("");
-//   const [validated, setValidated] = useState(false);
 
   const [addSubCategory
-    // , { loading }
   ] = useAddSubCategory(
     subCategoryName,
     showState.id
@@ -64,15 +60,11 @@ const CreateSubCategoryModal: React.FC<CreateSubCategoryModalProps> = ({
   }
 
   const handleClose = () => setShow({show: false, id: "", name: ""});
-  // const handleShow = () => setShow(true);
 
   const validate = () => {
     if (subCategoryName === "") {
       return false;
     }
-    // if (description === "") {
-    //   return false;
-    // }
     return true;
   };
 
@@ -99,9 +91,6 @@ const CreateSubCategoryModal: React.FC<CreateSubCategoryModalProps> = ({
 
   return (
     <>
-      {/* <Button variant="outline-light" onClick={handleShow}>
-        Create SubCategory
-      </Button> */}
       <Modal show={showState.show} onHide={handleClose}>
         <Modal.Header closeButton style={modalHeadStyle}>
           <Modal.Title>Add SubCategory to "{showState.name}"</Modal.Title>
@@ -120,20 +109,6 @@ const CreateSubCategoryModal: React.FC<CreateSubCategoryModalProps> = ({
                 }}
               />
             </Form.Group>
-            {/* <Form.Group
-              className="mb-3"
-              controlId="exampleForm.ControlTextarea1"
-            >
-              <Form.Label>Description</Form.Label>
-              <Form.Control
-                as="textarea"
-                rows={3}
-                name="description"
-                onChange={(event) => {
-                  setDescription(event.target.value);
-                }}
-              />
-            </Form.Group> */}
           </Form>
         </Modal.Body>
         <Modal.Footer style={modalFooterStyle}>

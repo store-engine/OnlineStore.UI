@@ -32,7 +32,6 @@ const EditProduct: React.FC = () => {
   const [selectedSubCategory, setSubCategory] = useState({
     id: "",
     name: "Unselected",
-    // categroyId: "",
   });
 
   const [selectedCategory, setCategory] = useState({
@@ -297,9 +296,7 @@ const EditProduct: React.FC = () => {
                       placeholder="Product Name"
                       autoFocus
                       name="productName"
-                      // defaultValue={productName}
                       value={productName}
-                      // value={fullProduct.data?.fullProduct.name}
                       onChange={(event) => {
                         setProductName(event.target.value);
                       }}
@@ -425,7 +422,6 @@ const EditProduct: React.FC = () => {
                     md={{ span: 6, offset: 3 }}
                     controlId="exampleForm.ControlTextarea1"
                   >
-                    {/* <Form.Label>Visibility</Form.Label> */}
                     <Form.Check // prettier-ignore
                       type="switch"
                       id="custom-switch"

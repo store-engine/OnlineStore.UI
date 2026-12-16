@@ -30,19 +30,8 @@ const ShopUsersModal: React.FC<ShopUsersModalProps> = (props) => {
   const [removeUser] = removeUserFromShop(props.shopName, userEmail);
 
   const { data, refetch } = allUsersInShop(props.shopName);
-  // console.log(props.shopName);
 
   useEffect(() => {
-    // console.log(data);
-    // if (data) {
-    //   if (data?.allShops === null) {
-    //     showToast({
-    //       message: "You do not have permission to view this page.",
-    //       header: "Permission Denied",
-    //       type: ToastType.ERROR,
-    //     });
-    //   }
-    // }
   }, [data]);
 
   useEffect(() => {
@@ -143,13 +132,11 @@ const ShopUsersModal: React.FC<ShopUsersModalProps> = (props) => {
           });
         }
         props.setShow(false);
-        // handleClose();
       }
     }
   };
 
   const handleDelete = async (email: string) => {
-    // console.log(email);
     const response = await removeUser({
       variables: { shopName: props.shopName, userEmail: email },
     });
@@ -200,20 +187,15 @@ const ShopUsersModal: React.FC<ShopUsersModalProps> = (props) => {
                   <td>{user.email}</td>
                   <td>
                     <Trash
-                      // color="#DDE1E7"
                       size={30}
                       onClick={() => {
                         setUserEmail(user.email);
                         setDeleteUser(true);
-                        // handleDelete(user.email);
-                        // console.log("Delete");
                       }}
                     />
-                    {/* <Button variant="danger">Remove</Button> */}
                   </td>
                 </tr>
               ))}
-              {/* Render table rows here */}
             </tbody>
           </Table>
         </Form>

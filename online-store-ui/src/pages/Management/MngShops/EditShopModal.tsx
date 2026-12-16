@@ -63,7 +63,6 @@ const EditShopModal: React.FC<EditShopModalProps> = (props) => {
               value={shopDescription}
               onChange={(event) => {
                 setShopDescription(event.target.value);
-                // setUserEmail(event.target.value);
               }}
             />
           </Form.Group>
@@ -76,7 +75,6 @@ const EditShopModal: React.FC<EditShopModalProps> = (props) => {
           Cancel
         </Button>
         <Button
-        //   disabled={!validate()}
           variant="primary"
           type="submit"
           onClick={handleSave}

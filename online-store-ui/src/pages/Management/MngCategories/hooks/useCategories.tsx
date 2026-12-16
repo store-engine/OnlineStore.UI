@@ -1,5 +1,4 @@
 import { useQuery } from "@apollo/client";
-// import { useAllCategoriesQuery } from "./queries/useAllCategoriesQuery";
 import { GetCategoriesResponse } from "./types";
 import { useCategoriesQuery } from "./queries/useCategoriesQuery";
 

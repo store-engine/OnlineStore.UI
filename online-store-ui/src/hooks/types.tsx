@@ -22,7 +22,6 @@ export enum FieldType {
 export type FieldName = {
   name: string;
   link: string;
-  // dynamicValue: string;
   dynamicValues: Array<string>;
 };
 

@@ -23,12 +23,6 @@ export type MngProduct = {
   count: Scalars["Int"];
 };
 
-// type Category = {
-//   __typename?: "Category";
-//   id: Scalars["String"];
-//   name: Scalars["String"];
-// };
-
 type SubCategory = {
   __typename?: "Category";
   id: Scalars["String"];

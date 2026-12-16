@@ -1,4 +1,3 @@
-// import { useToast } from "../../component/Notification/ToastContext";
 import { CartProduct, ProductState } from "../Management/MngProducts/hooks/types";
 import React, { useEffect, useState } from "react";
 import {
@@ -11,18 +10,15 @@ import useProducts from "./hooks/useProducts";
 import { Col, Form, ListGroup, Row } from "react-bootstrap";
 import SortComponent from "../../component/Sorting/SortComponent";
 import PageView from "../../component/PageView/PageView";
-// import { ArrowClockwise } from "react-bootstrap-icons";
 import TableContent from "../../component/Table/TableContent";
 import { fields } from "./ProductFields";
 import PaginationContainer from "../../component/Pagination/PaginationContainer";
-// import { btnMenu } from "../Management/MngStyle";
 import GridProducts from "../../component/Grid/GridProducts";
 import { filterGroup } from "./ProductStyle";
 import useShops from "./hooks/useShops";
 import useImages from "./hooks/useImages";
 
 const Products: React.FC = () => {
-  // const { showToast } = useToast();
 
   const productState: ProductState = localStorage.getItem("productState")
     ? JSON.parse(localStorage.getItem("productState") ?? "")
@@ -99,7 +95,6 @@ const Products: React.FC = () => {
 
   const {
     data: shopsData,
-    // error: shopsError,
     loading: shopsLoading,
   } = useShops(0, 100);
 
@@ -117,7 +112,6 @@ const Products: React.FC = () => {
         setTotalCount(data.products?.totalCount);
         setItems(data.products?.items);
       }
-      // console.log(data.products?.items.map((item) => item.shopName));
     }
   }, [data]);
 
@@ -182,14 +176,6 @@ const Products: React.FC = () => {
     const count = cartList.reduce((acc, product) => acc + product.count, 0);
 
     setCartCount(count);
-    // setCartCount(cartCount + 1);
-
-    // setCartList(cartList.concat(item));
-    // if (cartList.includes(item)) {
-    //   setCartList(cartList.filter((product) => product !== item));
-    // } else {
-    //   setCartList(cartList.concat(item));
-    // }
   };
 
   return (
@@ -214,9 +200,6 @@ const Products: React.FC = () => {
       </Row>
       <Row>
         <Col md={{ span: 3, offset: 0 }}>
-          {/* <Button style={btnMenu} onClick={() => refetch()}>
-            <ArrowClockwise color="#DDE1E7" size={30} />
-          </Button> */}
         </Col>
         <Col md={{ span: 1, offset: 6 }}></Col>
       </Row>
@@ -232,37 +215,13 @@ const Products: React.FC = () => {
                 viewShops()
               )}
             </ListGroup>
-            {/* <Col md={{ span: 10, offset: 0 }}></Col> */}
           </Row>
-          {/* <Row>
-            <hr />
-            <h3>Categories</h3>
-            <ListGroup>
-              <ListGroup.Item>Cras justo odio</ListGroup.Item>
-              <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-              <ListGroup.Item>Morbi leo risus</ListGroup.Item>
-              <ListGroup.Item>Porta ac consectetur ac</ListGroup.Item>
-              <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-            </ListGroup>
-          </Row>
-          <Row>
-            <hr />
-            <h3>Sub Categories</h3>
-            <ListGroup>
-              <ListGroup.Item>Cras justo odio</ListGroup.Item>
-              <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-              <ListGroup.Item>Morbi leo risus</ListGroup.Item>
-              <ListGroup.Item>Porta ac consectetur ac</ListGroup.Item>
-              <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-            </ListGroup>
-          </Row> */}
         </Col>
         <Col md={{ span: 10, offset: 0 }}>
           {view.viewType === PageViewType.TABLE ? (
             <TableContent
               items={items}
               images={images}
-              // items={data.allProducts.items}
               columns={fields}
               contentSize={view.viewSize}
             />
@@ -283,20 +242,6 @@ const Products: React.FC = () => {
           )}
         </Col>
       </Row>
-      {/* {view.viewType === PageViewType.TABLE ? (
-        <TableContent
-          items={items}
-          // items={data.allProducts.items}
-          columns={fields}
-          contentSize={view.viewSize}
-        />
-      ) : (
-        <GridProducts
-          items={items}
-          fields={fields}
-          contentSize={view.viewSize}
-        />
-      )} */}
       <hr />
       <PaginationContainer
         currentPage={page}

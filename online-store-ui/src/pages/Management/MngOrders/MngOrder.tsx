@@ -23,10 +23,7 @@ const MngOrder: React.FC = () => {
   useEffect(() => {
     setOrderState(data?.order.state ?? "");
   }, [data]);
-
-//   useEffect(() => { 
-    
-
+  
   const handleStateChange = async (eventKey: any) => {
     console.log(eventKey);
     
@@ -137,8 +134,6 @@ const MngOrder: React.FC = () => {
           State
         </Form.Label>
         <Col sm="2">
-          {/* <Form.Control plaintext readOnly defaultValue={data?.order.state} /> */}
-          {/* <Form.Control> */}
           <Form.Group
             as={Col}
             md={{ span: 8, offset: 0 }}
@@ -148,47 +143,39 @@ const MngOrder: React.FC = () => {
               required
               as="select"
               type="select"
-              //   name={selectedCategory.name}
-              //   onChange={(eventKey: any) => handleSelect(eventKey)}
               onChange={(eventKey: any) =>
                 handleStateChange(eventKey.target.value)
               }
               value={orderState}
-              //   defaultChecked={selectedCategory.id === ""}
             >
               <option
                 key="New"
                 value="New"
                 selected={data?.order.state === "New"}
-                // onSelect={(eventKey: any) => console.log(eventKey)}
               >
                 New
               </option>
               <option
                 key="Processing"
                 value="Processing"
-                // selected={data?.order.state === "Processing"}
               >
                 Processing
               </option>
               <option
                 key="Delivered"
                 value="Delivered"
-                // selected={data?.order.state === "Delivered"}
               >
                 Delivered
               </option>
               <option
                 key="Closed"
                 value="Closed"
-                // selected={data?.order.state === "Closed"}
               >
                 Closed
               </option>
               <option
                 key="Canceled"
                 value="Canceled"
-                // selected={data?.order.state === "Canceled"}
               >
                 Canceled
               </option>
@@ -252,22 +239,7 @@ const MngOrder: React.FC = () => {
       <TableContent
         items={data?.order.products ?? []}
         columns={columns}
-        //   selectItems={selectItems}
       />
-      {/* {data?.order.products.map((product) => (
-            <Form.Group as={Row} className="mb-3" controlId="formPlaintextEmail">
-                <Form.Label column sm="2">
-                Name
-                </Form.Label>
-                <Col sm="10">
-                <Form.Control
-                    plaintext
-                    readOnly
-                    defaultValue={product.name}
-                />
-                </Col>
-            </Form.Group>
-        ))} */}
     </Form>
   );
 };

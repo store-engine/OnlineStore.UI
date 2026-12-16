@@ -18,7 +18,6 @@ const CreateCategoryModal: React.FC<CreateCategoryModalProps> = ({
   const { showToast } = useToast();
   const [categoryName, setCategoryName] = useState("");
   const [description, setDescription] = useState("");
-//   const [validated, setValidated] = useState(false);
 
   const [createCategory] = useCreateCategory(
     categoryName,
